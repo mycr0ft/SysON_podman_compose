@@ -15,7 +15,18 @@ services:
     networks:
       - syson
   app:
-    image: docker.io/eclipsesyson/syson:v2026.9.0
+    image: docker.io/eclipsesyson/syson:v2026.11.0
+    volumes:
+      - ./keystore.jks:/keystore.jks
+    entrypoint:
+      - java
+      - -jar
+      - /syson-application.jar
+      - --server.ssl.key-store=./keystore.jks
+      - --server.ssl.key-store-password=PASSWORD_USED_IN_STEP_1
+      - --server.ssl.key-store-type=JKS
+      - --server.ssl.key-alias=myalias
+      - --server.ssl.key-password=PASSWORD_USED_IN_STEP_1
     ports:
       - "8080:8080"
     environment:
