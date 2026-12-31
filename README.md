@@ -10,4 +10,10 @@ Use `podman compose up` to get started. This can be run as an ordinary user.
 
 Navigate to [http://localhost:8080](http://localhost:8080) to get started. 
 
+## License
 
+MPL-2.0 — see [LICENSE](LICENSE).
+
+The Eclipse SysON container images pulled by `compose.yaml` are upstream work and keep
+their own license (EPL-2.0); this repository licenses only its own compose file, scripts
+and notes.
